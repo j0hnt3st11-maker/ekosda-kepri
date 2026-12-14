@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perekonomian dan Sumber Daya Alam — Provinsi Kepulauan Riau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            maritime: { 950: '#051326', 900: '#0B2545', 800: '#134074', 700: '#1D4E89' },
+            gold: { 400: '#E5C158', 500: '#D4AF37', 600: '#B59024' },
+            bahari: { 500: '#14B8A6', 600: '#0F766E' }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 shadow-md" style="background-color: var(--header-bg);">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-inner shrink-0 border border-yellow-300/40">
+          <svg class="w-6 h-6 text-maritime-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight tracking-tight">
+            Perekonomian dan Sumber Daya Alam
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-300/90 font-medium">
+            Provinsi Kepulauan Riau <span class="text-slate-400 font-normal hidden sm:inline">• RPJMD 2025–2029</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Global Controls: Year, Cluster, AI Standby, Theme -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 no-print">
+        <!-- Menu Tahun -->
+        <div class="flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5">
+          <i data-lucide="calendar" class="w-4 h-4 text-amber-300"></i>
+          <label for="globalYearSelect" class="text-xs text-slate-300 hidden md:inline">Tahun:</label>
+          <select id="globalYearSelect" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer">
+            <option value="all" class="text-slate-900">2025–2029 (Semua)</option>
+            <option value="2025" class="text-slate-900" selected>2025</option>
+            <option value="2026" class="text-slate-900">2026</option>
+            <option value="2027" class="text-slate-900">2027</option>
+            <option value="2028" class="text-slate-900">2028</option>
+            <option value="2029" class="text-slate-900">2029</option>
+          </select>
+        </div>
+
+        <!-- Menu Pilihan Tampilan (Mobile/Quick Dropdown) -->
+        <div class="flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 xl:hidden">
+          <i data-lucide="layout-grid" class="w-4 h-4 text-teal-300"></i>
+          <select id="mobileViewSelect" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer">
+            <option value="overview" class="text-slate-900">Ringkasan Eksekutif</option>
+            <option value="correlation" class="text-slate-900">Analisis Korelasi (2–3 Indikator)</option>
+            <option value="matrix" class="text-slate-900">Target vs Capaian</option>
+            <option value="sectors" class="text-slate-900">Sektoral &amp; OPD</option>
+            <option value="data" class="text-slate-900">Manajemen Data</option>
+          </select>
+        </div>
+
+        <!-- Tombol Analisa AI (Standby / Belum Diaktifkan) -->
+        <button id="aiStandbyBtn" type="button" title="Fitur Analisa AI disiapkan dan belum diaktifkan"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10 text-xs sm:text-sm font-medium transition cursor-not-allowed opacity-80">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300/80"></i>
+          <span>Analisa AI</span>
+          <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-700/80 text-amber-200 border border-amber-400/30">Standby</span>
+        </button>
+
+        <!-- Toggle Light / Dark Mode -->
+        <button id="themeToggleBtn" type="button" title="Ganti Mode Terang / Gelap"
+          class="p-2 rounded-lg border border-white/15 bg-white/10 text-white hover:bg-white/20 transition">
+          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden"></i>
+          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs (Menu Pilihan Tampilan) -->
+    <div class="border-t border-white/10 no-print">
+      <div class="max-w-[1600px] mx-auto px-4 lg:px-6 flex items-center justify-between gap-4 overflow-x-auto">
+        <nav id="mainNavTabs" class="flex items-center gap-1 py-1.5">
+          <button data-view="overview" class="nav-tab active flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="home" class="w-4 h-4"></i> Ringkasan Eksekutif
+          </button>
+          <button data-view="correlation" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="git-compare" class="w-4 h-4"></i> Analisis Korelasi (2–3 Indikator)
+          </button>
+          <button data-view="matrix" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="table-2" class="w-4 h-4"></i> Target vs Capaian
+          </button>
+          <button data-view="sectors" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="layers" class="w-4 h-4"></i> Sektoral &amp; OPD
+          </button>
+          <button data-view="data" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="database" class="w-4 h-4"></i> Manajemen Data
+          </button>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-3 text-xs text-slate-300 shrink-0">
+          <span id="datasetBadge" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">
+            131 Indikator EKOSDA
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Malay Pucuk Rebung Gold Accent Trim -->
+    <div class="pucuk-rebung-trim"></div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 lg:px-6 py-6 space-y-6">
+
+    <!-- VIEW 1: RINGKASAN EKSEKUTIF -->
+    <section id="view-overview" class="view-section space-y-6">
+      <!-- Top Status Banner -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight">Ringkasan Eksekutif Pembangunan EKOSDA</h2>
+          <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+            Pemantauan indikator makro, mikro, dan sumber daya alam RPJMD 2025–2029 (tanpa indikator kemiskinan &amp; tata kelola internal OPD).
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted);">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg card-surface">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Sumber: RPJMD, IKU, IKD &amp; IUP Kepri
+          </span>
+        </div>
+      </div>
+
+      <!-- 6 Executive KPI Cards -->
+      <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4"></div>
+
+      <!-- Preview Multi-Indicator Correlation + Standby AI -->
+      <div class="card-surface rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold">Analisis Korelasi &amp; Proyeksi Multi-Indikator (2023–2029)</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+              Perbandingan langsung hingga 3 indikator sekaligus dengan pita target RPJMD.
+            </p>
+          </div>
+          <button onclick="switchView('correlation')" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-maritime-900 text-white dark:bg-teal-600 hover:opacity-90 transition flex items-center gap-1.5">
+            Buka Mode Korelasi Penuh <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="h-[300px] sm:h-[340px] relative">
+          <canvas id="overviewCorrelationChart"></canvas>
+        </div>
+
+        <!-- Standby AI Insight Box -->
+        <div class="subtle-surface rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-semibold">Analisa AI — Mode Siaga (Belum Diaktifkan)</p>
+              <p class="text-xs" style="color: var(--text-muted);">
+                Slot ini disiapkan untuk membaca otomatis korelasi antar indikator, mendeteksi anomali capaian, dan menyusun rekomendasi kebijakan pimpinan.
+              </p>
+            </div>
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full badge-warn">Menunggu Aktivasi API</span>
+        </div>
+      </div>
+
+      <!-- Quick Target vs Realisasi Table -->
+      <div class="card-surface rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold">Sorotan Target vs Realisasi Indikator Utama</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-muted);">Ringkasan indikator makro dan sektoral prioritas pada tahun terpilih.</p>
+          </div>
+          <button onclick="switchView('matrix')" class="text-xs sm:text-sm font-semibold text-teal-700 dark:text-teal-400 hover:underline flex items-center gap-1">
+            Lihat Semua 131 Indikator <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b" style="border-color: var(--border-color); color: var(--text-muted);">
+                <th class="py-2.5 px-3 font-semibold">Indikator</th>
+                <th class="py-2.5 px-3 font-semibold">Klaster</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Baseline 2024</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Target</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Realisasi</th>
+                <th class="py-2.5 px-3 font-semibold text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="overviewSummaryTable" class="divide-y" style="border-color: var(--border-color);"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ANALISIS KORELASI (2-3 INDIKATOR) & KEWILAYAHAN -->
+    <section id="view-correlation" class="view-section hidden space-y-6">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Left 8 cols: Multi-Indicator Correlation -->
+        <div class="xl:col-span-8 card-surface rounded-2xl p-5 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold">Analisis Korelasi 2–3 Indikator</h2>
+              <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+                Pilih hingga 3 indikator berbeda (Makro, Mikro, atau SDA) untuk melihat hubungan arah dan tren 2023–2029.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Scale Mode Toggle -->
+              <div class="inline-flex rounded-lg p-1 subtle-surface text-xs font-semibold">
+                <button id="scaleRawBtn" type="button" class="px-2.5 py-1 rounded-md bg-maritime-900 text-white dark:bg-teal-600 transition">Nilai Asli</button>
+                <button id="scaleNormBtn" type="button" class="px-2.5 py-1 rounded-md transition" style="color: var(--text-secondary);">Normalisasi 0–100</button>
+              </div>
+              <!-- Chart Type Toggle -->
+              <div class="inline-flex rounded-lg p-1 subtle-surface text-xs font-semibold">
+                <button id="chartLineBtn" type="button" class="px-2.5 py-1 rounded-md bg-maritime-900 text-white dark:bg-teal-600 transition">Garis</button>
+                <button id="chartComboBtn" type="button" class="px-2.5 py-1 rounded-md transition" style="color: var(--text-secondary);">Batang + Garis</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Indicator Dropdowns -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="subtle-surface rounded-xl p-3 border-l-4" style="border-left-color: #134074;">
+              <label for="corrInd1" class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">
+                Indikator 1 (Biru Maritim)
+              </label>
+              <select id="corrInd1" class="w-full bg-transparent text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer"></select>
+            </div>
+            <div class="subtle-surface rounded-xl p-3 border-l-4" style="border-left-color: #0F766E;">
+              <label for="corrInd2" class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">
+                Indikator 2 (Toska Bahari)
+              </label>
+              <select id="corrInd2" class="w-full bg-transparent text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer"></select>
+            </div>
+            <div class="subtle-surface rounded-xl p-3 border-l-4" style="border-left-color: #D4AF37;">
+              <label for="corrInd3" class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">
+                Indikator 3 (Emas Melayu — Opsional)
+              </label>
+              <select id="corrInd3" class="w-full bg-transparent text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer"></select>
+            </div>
+          </div>
+
+          <!-- Main Correlation Chart -->
+          <div class="h-[360px] sm:h-[400px] relative">
+            <canvas id="mainCorrelationChart"></canvas>
+          </div>
+
+          <!-- Descriptive Correlation Readout + Standby AI -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="subtle-surface rounded-xl p-3.5">
+              <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Statistik Korelasi Proyeksi (Pearson r)</p>
+              <div id="pearsonSummary" class="text-xs sm:text-sm space-y-1"></div>
+            </div>
+            <div class="subtle-surface rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> Analisa AI Korelasi (Standby)
+                </p>
+                <p class="text-xs mt-1" style="color: var(--text-muted);">
+                  Belum diaktifkan. Siap menghasilkan narasi sebab-akibat antar indikator saat API AI dihubungkan.
+                </p>
+              </div>
+              <span class="text-[10px] font-semibold px-2 py-1 rounded-full badge-neutral shrink-0">Off</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 cols: Perbandingan 7 Kab/Kota Kepri -->
+        <div class="xl:col-span-4 card-surface rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold">Profil 7 Kab/Kota Kepri</h3>
+              <p class="text-xs" style="color: var(--text-muted);">Perbandingan ekonomi &amp; lingkungan antar wilayah</p>
+            </div>
+            <select id="regionMetricSelect" class="subtle-surface text-xs font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none">
+              <option value="pdrbShare">Kontribusi PDRB (%)</option>
+              <option value="growth2025">Pertumbuhan 2025 (%)</option>
+              <option value="tpt2025">TPT 2025 (%)</option>
+              <option value="iklh">IKLH (Indeks)</option>
+            </select>
+          </div>
+
+          <!-- Stylized Archipelago Visual Summary -->
+          <div class="subtle-surface rounded-xl p-3.5 text-xs space-y-1.5">
+            <div class="flex items-center justify-between font-semibold">
+              <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-600"></i> Wilayah Kepulauan (96% Laut)</span>
+              <span class="text-amber-600 dark:text-amber-400">7 Kab/Kota</span>
+            </div>
+            <p style="color: var(--text-muted);">
+              Batam menjadi motor industri &amp; ekspor, Bintan–Karimun penopang FTZ &amp; pariwisata, sedangkan Natuna, Anambas, dan Lingga unggul di sektor migas, kelautan, dan konservasi.
+            </p>
+          </div>
+
+          <div id="regionBarsContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MATRIKS TARGET VS CAPAIAN -->
+    <section id="view-matrix" class="view-section hidden space-y-5">
+      <div class="card-surface rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold">Matriks Target vs Capaian RPJMD (2025–2029)</h2>
+            <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+              Seluruh indikator lingkup EKOSDA beserta realisasi, persentase capaian, OPD pengampu, dan catatan kendala.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportMasterExcel()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Excel
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style="color: var(--text-muted);"></i>
+            <input id="matrixSearch" type="text" placeholder="Cari nama indikator / OPD..."
+              class="w-full subtle-surface rounded-lg pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none" />
+          </div>
+          <select id="matrixClusterFilter" class="subtle-surface rounded-lg px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none">
+            <option value="all">Semua Klaster (Makro, Mikro, SDA)</option>
+            <option value="Makro">Klaster Makro</option>
+            <option value="Mikro">Klaster Mikro &amp; Sektor</option>
+            <option value="SDA">Klaster SDA &amp; Lingkungan</option>
+          </select>
+          <select id="matrixStatusFilter" class="subtle-surface rounded-lg px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none">
+            <option value="all">Semua Status</option>
+            <option value="tercapai">Tercapai / Melampaui</option>
+            <option value="perhatian">Perlu Perhatian</option>
+            <option value="belum">Belum Ada Realisasi</option>
+          </select>
+          <div class="flex items-center justify-end text-xs font-semibold" style="color: var(--text-muted);">
+            Menampilkan <span id="matrixCount" class="mx-1 text-teal-600 dark:text-teal-400">0</span> indikator
+          </div>
+        </div>
+
+        <!-- Full Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b" style="border-color: var(--border-color); color: var(--text-muted);">
+                <th class="py-3 px-3 font-semibold">Kode &amp; Indikator</th>
+                <th class="py-3 px-3 font-semibold">Klaster / OPD</th>
+                <th class="py-3 px-3 font-semibold text-right">Base 2024</th>
+                <th class="py-3 px-3 font-semibold text-right">Target (<span class="active-year-label">2025</span>)</th>
+                <th class="py-3 px-3 font-semibold text-right">Realisasi</th>
+                <th class="py-3 px-3 font-semibold text-center">Status</th>
+                <th class="py-3 px-3 font-semibold text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody" class="divide-y tabular-nums" style="border-color: var(--border-color);"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SEKTORAL & OPD -->
+    <section id="view-sectors" class="view-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold">Pemetaan Sektoral &amp; OPD Lingkup EKOSDA</h2>
+          <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+            Pilih pengelompokan <strong>Per OPD</strong> (untuk rapat evaluasi/Monev) atau <strong>Per Urusan RPJMD</strong> (untuk pelaporan resmi).
+          </p>
+        </div>
+        <div class="inline-flex rounded-xl p-1 subtle-surface text-xs sm:text-sm font-semibold">
+          <button id="groupByOpdBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-maritime-900 text-white dark:bg-teal-600 transition">Per OPD</button>
+          <button id="groupByUrusanBtn" type="button" class="px-3.5 py-1.5 rounded-lg transition" style="color: var(--text-secondary);">Per Urusan RPJMD</button>
+        </div>
+      </div>
+      <div id="sectorsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+      <!-- Selected Sector Detail Drawer/Panel -->
+      <div id="sectorDetailPanel" class="hidden card-surface rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h3 id="sectorDetailTitle" class="text-base sm:text-lg font-bold"></h3>
+            <p id="sectorDetailSub" class="text-xs sm:text-sm" style="color: var(--text-muted);"></p>
+          </div>
+          <button onclick="document.getElementById('sectorDetailPanel').classList.add('hidden')" class="p-1.5 rounded-lg subtle-surface hover:opacity-80">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b" style="border-color: var(--border-color); color: var(--text-muted);">
+                <th class="py-2 px-3 font-semibold">Indikator</th>
+                <th class="py-2 px-3 font-semibold text-right">Base 24</th>
+                <th class="py-2 px-3 font-semibold text-right">2025</th>
+                <th class="py-2 px-3 font-semibold text-right">2026</th>
+                <th class="py-2 px-3 font-semibold text-right">2027</th>
+                <th class="py-2 px-3 font-semibold text-right">2028</th>
+                <th class="py-2 px-3 font-semibold text-right">2029</th>
+                <th class="py-2 px-3 font-semibold text-right">Realisasi</th>
+              </tr>
+            </thead>
+            <tbody id="sectorDetailBody" class="divide-y tabular-nums" style="border-color: var(--border-color);"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: MANAJEMEN DATA (GOOGLE SHEETS CLOUD & EXPORT) -->
+    <section id="view-data" class="view-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Step 1: Download Template -->
+        <div class="card-surface rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-maritime-900 text-amber-400 flex items-center justify-center">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold">1. Unduh Master Excel untuk Google Drive</h3>
+          <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+            Unduh template ini, lalu unggah ke <strong>Google Drive</strong> dan buka sebagai <strong>Google Sheets</strong> agar data tersimpan di cloud.
+          </p>
+          <button onclick="exportMasterExcel()" class="w-full py-2.5 px-4 rounded-xl bg-maritime-900 text-white dark:bg-teal-600 text-xs sm:text-sm font-semibold hover:opacity-90 transition flex items-center justify-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i> Unduh Master_EKOSDA_Kepri.xlsx
+          </button>
+        </div>
+
+        <!-- Step 2: Koneksi Google Sheets (Google Drive) -->
+        <div class="card-surface rounded-2xl p-5 shadow-sm space-y-3 border-teal-500/40">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center">
+              <i data-lucide="cloud" class="w-5 h-5"></i>
+            </div>
+            <span id="gsheetsBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full badge-neutral">Belum Terhubung</span>
+          </div>
+          <h3 class="text-base font-bold">2. Sumber Data Google Drive (Google Sheets)</h3>
+          <p class="text-xs" style="color: var(--text-muted);">
+            Tempelkan link <em>Publish to Web (CSV)</em> atau link share Google Sheets Anda. Data dibaca langsung dari cloud tanpa disimpan ke drive lokal.
+          </p>
+          <input id="gsheetsUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
+            class="w-full subtle-surface rounded-lg px-3 py-2 text-xs focus:outline-none" />
+          <div class="flex gap-2">
+            <button id="connectGsheetsBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 transition flex items-center justify-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Muat dari Google Sheets
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Upload Lokal (Nonaktif) & Reset -->
+        <div class="card-surface rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-slate-500/20 text-slate-500 flex items-center justify-center">
+              <i data-lucide="hard-drive" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full badge-neutral">Upload Lokal Off</span>
+          </div>
+          <h3 class="text-base font-bold">3. Status Data &amp; Hosting Online</h3>
+          <p id="storageStatusText" class="text-xs" style="color: var(--text-muted);">
+            Menggunakan dataset bawaan RPJMD Kepri 2025–2029.
+          </p>
+          <div class="flex gap-2">
+            <button type="button" disabled title="Upload lokal dinonaktifkan"
+              class="flex-1 py-2 px-3 rounded-xl subtle-surface text-xs font-semibold opacity-45 cursor-not-allowed">
+              Upload Lokal Off
+            </button>
+            <button onclick="resetToDefaultData()" class="flex-1 py-2 px-3 rounded-xl subtle-surface text-xs font-semibold hover:opacity-80 transition flex items-center justify-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Data Awal
+            </button>
+          </div>
+          <input id="excelUploadInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" disabled />
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: EDIT CEPAT / DETAIL INDIKATOR -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="card-surface rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalIndId" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-600"></span>
+          <h3 id="modalIndName" class="text-base font-bold mt-1"></h3>
+          <p id="modalIndOpd" class="text-xs" style="color: var(--text-muted);"></p>
+        </div>
+        <button onclick="closeEditModal()" class="p-1.5 rounded-lg subtle-surface"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div class="subtle-surface rounded-xl p-3">
+          <label class="block font-semibold mb-1" style="color: var(--text-muted);">Realisasi 2025 (<span class="modal-unit"></span>)</label>
+          <input id="modalReal2025" type="number" step="any" class="w-full bg-transparent border-b border-slate-400/40 py-1 font-bold text-sm focus:outline-none" />
+        </div>
+        <div class="subtle-surface rounded-xl p-3">
+          <label class="block font-semibold mb-1" style="color: var(--text-muted);">Realisasi 2026 (<span class="modal-unit"></span>)</label>
+          <input id="modalReal2026" type="number" step="any" class="w-full bg-transparent border-b border-slate-400/40 py-1 font-bold text-sm focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="subtle-surface rounded-xl p-3 text-xs">
+        <label class="block font-semibold mb-1" style="color: var(--text-muted);">Catatan / Kendala Capaian</label>
+        <textarea id="modalNotes" rows="3" class="w-full bg-transparent focus:outline-none resize-none"></textarea>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button onclick="closeEditModal()" class="px-4 py-2 rounded-lg subtle-surface text-xs font-semibold">Batal</button>
+        <button onclick="saveEditModal()" class="px-4 py-2 rounded-lg bg-maritime-900 text-white dark:bg-teal-600 text-xs font-semibold">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl shadow-lg bg-maritime-900 text-white text-xs sm:text-sm font-medium border border-gold-500/40"></div>
+
+  <script src="data/ekosda-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

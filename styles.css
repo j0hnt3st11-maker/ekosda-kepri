@@ -1,0 +1,131 @@
+:root {
+  --bg-canvas: #f4f7fb;
+  --bg-card: #ffffff;
+  --bg-subtle: #eef3f9;
+  --text-primary: #0b2545;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: #dce4f0;
+  --header-bg: #0b2545;
+  --sidebar-bg: #0b2545;
+  --accent-gold: #d4af37;
+  --accent-teal: #0f766e;
+  --accent-blue: #134074;
+}
+
+html.dark {
+  --bg-canvas: #071a33;
+  --bg-card: #0f294a;
+  --bg-subtle: #133159;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #1e3f6b;
+  --header-bg: #051326;
+  --sidebar-bg: #051326;
+  --accent-gold: #e5c158;
+  --accent-teal: #14b8a6;
+  --accent-blue: #38bdf8;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease;
+}
+
+.subtle-surface {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+/* Malay Pucuk Rebung Gold Trim */
+.pucuk-rebung-trim {
+  height: 6px;
+  width: 100%;
+  background-color: #0b2545;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpolygon points='0,6 6,0 12,6' fill='%23D4AF37' fill-opacity='0.92'/%3E%3Cpolygon points='12,6 18,0 24,6' fill='%23D4AF37' fill-opacity='0.65'/%3E%3Crect x='0' y='5' width='24' height='1' fill='%23D4AF37' fill-opacity='0.4'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Status Badges */
+.badge-success {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+html.dark .badge-success {
+  background-color: rgba(20, 184, 166, 0.18);
+  color: #5eead4;
+  border-color: rgba(20, 184, 166, 0.35);
+}
+
+.badge-warn {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+html.dark .badge-warn {
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.badge-danger {
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+html.dark .badge-danger {
+  background-color: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.badge-neutral {
+  background-color: rgba(100, 116, 139, 0.14);
+  color: #475569;
+  border: 1px solid rgba(100, 116, 139, 0.25);
+}
+html.dark .badge-neutral {
+  background-color: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+@media print {
+  aside, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
