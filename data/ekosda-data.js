@@ -4,7 +4,7 @@ window.EKOSDA_DEFAULT_DATA = {
                      "subtitle":  "Provinsi Kepulauan Riau",
                      "period":  "RPJMD 2025-2029 (Perda No. 3 Tahun 2025)",
                      "lastUpdated":  "2026-12-14",
-                     "totalIndicators":  131
+                     "totalIndicators":  142
                  },
     "indicators":  [
                        {
@@ -14,7 +14,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Makro",
                            "urusanCode":  "MAKRO",
                            "urusanName":  "Indikator Kinerja Utama (IKU)",
-                           "opd":  "Bappeda Provinsi Kepulauan Riau",
+                           "opd":  "Badan Perencanaan, Penelitian dan Pengembangan Daerah",
                            "polarity":  "higher_better",
                            "isIku":  true,
                            "baseline2023":  5.2,
@@ -132,7 +132,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Makro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "lower_better",
                            "isIku":  true,
                            "baseline2023":  6.8,
@@ -191,7 +191,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Makro",
                            "urusanCode":  "MAKRO",
                            "urusanName":  "Indikator Kinerja Utama (IKU)",
-                           "opd":  "Bappeda Provinsi Kepulauan Riau",
+                           "opd":  "Badan Perencanaan, Penelitian dan Pengembangan Daerah",
                            "polarity":  "lower_better",
                            "isIku":  true,
                            "baseline2023":  0.34,
@@ -250,7 +250,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Makro",
                            "urusanCode":  "2.11",
                            "urusanName":  "LINGKUNGAN HIDUP",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  true,
                            "baseline2023":  null,
@@ -368,7 +368,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "DAYA_SAING",
                            "urusanName":  "ASPEK GEOGRAFI DAN DEMOGRAFI",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  74.26,
@@ -545,7 +545,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "DAYA_SAING",
                            "urusanName":  "ASPEK GEOGRAFI DAN DEMOGRAFI",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  11.68,
@@ -604,7 +604,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Makro",
                            "urusanCode":  "DAYA_SAING",
                            "urusanName":  "ASPEK GEOGRAFI DAN DEMOGRAFI",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "lower_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -663,7 +663,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "DAYA_SAING",
                            "urusanName":  "ASPEK GEOGRAFI DAN DEMOGRAFI",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  0.452,
@@ -722,7 +722,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "DAYA_SAING",
                            "urusanName":  "ASPEK GEOGRAFI DAN DEMOGRAFI",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  84.76,
@@ -1076,7 +1076,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  51.95,
@@ -1489,7 +1489,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Makro",
                            "urusanCode":  "DAYA_SAING",
                            "urusanName":  "ASPEK DAYA SAING DAERAH",
-                           "opd":  "BAPPEDA",
+                           "opd":  "Badan Perencanaan, Penelitian dan Pengembangan Daerah",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  3.38,
@@ -1725,7 +1725,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "DAYA_SAING",
                            "urusanName":  "ASPEK DAYA SAING DAERAH",
-                           "opd":  "Bappeda Provinsi Kepulauan Riau",
+                           "opd":  "Badan Perencanaan, Penelitian dan Pengembangan Daerah",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2197,7 +2197,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2256,7 +2256,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2315,7 +2315,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2374,7 +2374,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2433,7 +2433,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2492,7 +2492,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2551,7 +2551,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2610,7 +2610,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2669,7 +2669,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2728,7 +2728,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2787,7 +2787,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2846,7 +2846,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -2905,7 +2905,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "Mikro",
                            "urusanCode":  "2.07",
                            "urusanName":  "TENAGA KERJA",
-                           "opd":  "Dinas Tenaga Kerja dan Transmigrasi",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -3200,7 +3200,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "2.11",
                            "urusanName":  "LINGKUNGAN HIDUP",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -3259,7 +3259,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "2.11",
                            "urusanName":  "LINGKUNGAN HIDUP",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -3318,7 +3318,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "2.11",
                            "urusanName":  "LINGKUNGAN HIDUP",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -3377,7 +3377,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "2.11",
                            "urusanName":  "LINGKUNGAN HIDUP",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -3436,7 +3436,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "2.11",
                            "urusanName":  "LINGKUNGAN HIDUP",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -3495,7 +3495,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "2.11",
                            "urusanName":  "LINGKUNGAN HIDUP",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -3554,7 +3554,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "2.11",
                            "urusanName":  "LINGKUNGAN HIDUP",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -5855,7 +5855,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "3.28",
                            "urusanName":  "KEHUTANAN",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -5914,7 +5914,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "3.28",
                            "urusanName":  "KEHUTANAN",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -5973,7 +5973,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "3.28",
                            "urusanName":  "KEHUTANAN",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -6032,7 +6032,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "3.28",
                            "urusanName":  "KEHUTANAN",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -6091,7 +6091,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "3.28",
                            "urusanName":  "KEHUTANAN",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -6150,7 +6150,7 @@ window.EKOSDA_DEFAULT_DATA = {
                            "cluster":  "SDA",
                            "urusanCode":  "3.28",
                            "urusanName":  "KEHUTANAN",
-                           "opd":  "Dinas Kehutanan dan Lingkungan Hidup",
+                           "opd":  "Dinas Lingkungan Hidup dan Kehutanan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -7561,12 +7561,189 @@ window.EKOSDA_DEFAULT_DATA = {
                        },
                        {
                            "id":  "EK-129",
+                           "name":  "Persentase rencana teknis kawasan transmigrasi yang clear and clean yang diusulkan untuk program transmigrasi baru Satuan Pemukiman Baru, Satuan Pemukiman Pugar, dan Satuan Pemukiman Tempatan",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "3.32",
+                           "urusanName":  "TRANSMIGRASI",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  25,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "-",
+                                                        "min":  null,
+                                                        "isRange":  false,
+                                                        "val":  null,
+                                                        "max":  null
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "33,3",
+                                                        "min":  33.3,
+                                                        "isRange":  false,
+                                                        "val":  33.3,
+                                                        "max":  33.3
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "33,3",
+                                                        "min":  33.3,
+                                                        "isRange":  false,
+                                                        "val":  33.3,
+                                                        "max":  33.3
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "33,3",
+                                                        "min":  33.3,
+                                                        "isRange":  false,
+                                                        "val":  33.3,
+                                                        "max":  33.3
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "33,3",
+                                                        "min":  33.3,
+                                                        "isRange":  false,
+                                                        "val":  33.3,
+                                                        "max":  33.3
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-130",
+                           "name":  "Persentase bidang ahan/KK yang tertata di lokasi kawasan transmigrasi",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "3.32",
+                           "urusanName":  "TRANSMIGRASI",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  21.23,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "40,2",
+                                                        "min":  40.2,
+                                                        "isRange":  false,
+                                                        "val":  40.2,
+                                                        "max":  40.2
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "45,9",
+                                                        "min":  45.9,
+                                                        "isRange":  false,
+                                                        "val":  45.9,
+                                                        "max":  45.9
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "45,9",
+                                                        "min":  45.9,
+                                                        "isRange":  false,
+                                                        "val":  45.9,
+                                                        "max":  45.9
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "45,9",
+                                                        "min":  45.9,
+                                                        "isRange":  false,
+                                                        "val":  45.9,
+                                                        "max":  45.9
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "45,9",
+                                                        "min":  45.9,
+                                                        "isRange":  false,
+                                                        "val":  45.9,
+                                                        "max":  45.9
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-131",
+                           "name":  "Persentase satuan kawasan permukiman transmigrasi yg mendapatkan pengembangan usaha ekonomi kawasan",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "3.32",
+                           "urusanName":  "TRANSMIGRASI",
+                           "opd":  "Dinas Tenaga Kerja Dan Transmigrasi",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  6.25,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "-",
+                                                        "min":  null,
+                                                        "isRange":  false,
+                                                        "val":  null,
+                                                        "max":  null
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "31,25",
+                                                        "min":  31.25,
+                                                        "isRange":  false,
+                                                        "val":  31.25,
+                                                        "max":  31.25
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "31,25",
+                                                        "min":  31.25,
+                                                        "isRange":  false,
+                                                        "val":  31.25,
+                                                        "max":  31.25
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "31,25",
+                                                        "min":  31.25,
+                                                        "isRange":  false,
+                                                        "val":  31.25,
+                                                        "max":  31.25
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "31,25",
+                                                        "min":  31.25,
+                                                        "isRange":  false,
+                                                        "val":  31.25,
+                                                        "max":  31.25
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-132",
                            "name":  "Persentase Rekomendasi Kebijakan Perekonomian dan Pembangunan yang diusulkan menjadi kebijakan",
                            "unit":  "Persentase",
                            "cluster":  "Mikro",
                            "urusanCode":  "4.01",
                            "urusanName":  "BIRO PEREKONOMIAN \u0026 PEMBANGUNAN",
-                           "opd":  "Biro Perekonomian dan Pembangunan (Setda)",
+                           "opd":  "Biro Perekonomian dan Pembangunan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -7619,13 +7796,13 @@ window.EKOSDA_DEFAULT_DATA = {
                            "notes":  ""
                        },
                        {
-                           "id":  "EK-130",
+                           "id":  "EK-133",
                            "name":  "Persentase Regulasi Administrasi Pembangunan Daerah yang diimplementasikan",
                            "unit":  "Persentase",
                            "cluster":  "Mikro",
                            "urusanCode":  "4.01",
                            "urusanName":  "BIRO PEREKONOMIAN \u0026 PEMBANGUNAN",
-                           "opd":  "Biro Perekonomian dan Pembangunan (Setda)",
+                           "opd":  "Biro Perekonomian dan Pembangunan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  null,
@@ -7678,13 +7855,485 @@ window.EKOSDA_DEFAULT_DATA = {
                            "notes":  ""
                        },
                        {
-                           "id":  "EK-131",
+                           "id":  "EK-134",
+                           "name":  "Persentase keselarasan Renja PD dengan Renstra PD Mitra Bidang Perekonomian dan SDA",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "5.01",
+                           "urusanName":  "PERENCANAAN",
+                           "opd":  "Badan Perencanaan, Penelitian dan Pengembangan Daerah",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  0,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "100",
+                                                        "min":  100,
+                                                        "isRange":  false,
+                                                        "val":  100,
+                                                        "max":  100
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "100",
+                                                        "min":  100,
+                                                        "isRange":  false,
+                                                        "val":  100,
+                                                        "max":  100
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "0",
+                                                        "min":  0,
+                                                        "isRange":  false,
+                                                        "val":  0,
+                                                        "max":  0
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "0",
+                                                        "min":  0,
+                                                        "isRange":  false,
+                                                        "val":  0,
+                                                        "max":  0
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "0",
+                                                        "min":  0,
+                                                        "isRange":  false,
+                                                        "val":  0,
+                                                        "max":  0
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-135",
+                           "name":  "Persentase Ketersedian Program Daerah Pendukung PN pada Renja Perangkat Daerah Mitra Bidang Perekonomian dan SDA",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "5.01",
+                           "urusanName":  "PERENCANAAN",
+                           "opd":  "Badan Perencanaan, Penelitian dan Pengembangan Daerah",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  0,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "100",
+                                                        "min":  100,
+                                                        "isRange":  false,
+                                                        "val":  100,
+                                                        "max":  100
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "100",
+                                                        "min":  100,
+                                                        "isRange":  false,
+                                                        "val":  100,
+                                                        "max":  100
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "0",
+                                                        "min":  0,
+                                                        "isRange":  false,
+                                                        "val":  0,
+                                                        "max":  0
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "0",
+                                                        "min":  0,
+                                                        "isRange":  false,
+                                                        "val":  0,
+                                                        "max":  0
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "0",
+                                                        "min":  0,
+                                                        "isRange":  false,
+                                                        "val":  0,
+                                                        "max":  0
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-136",
+                           "name":  "Persentase Keselarasan Program Prioritas RKPD dengan KUA PPAS Perangkat Daerah Mitra Bidang Perekonomian dan Sumber Daya Alam",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "5.01",
+                           "urusanName":  "PERENCANAAN",
+                           "opd":  "Badan Perencanaan, Penelitian dan Pengembangan Daerah",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  100,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "100",
+                                                        "min":  100,
+                                                        "isRange":  false,
+                                                        "val":  100,
+                                                        "max":  100
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "100",
+                                                        "min":  100,
+                                                        "isRange":  false,
+                                                        "val":  100,
+                                                        "max":  100
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "100",
+                                                        "min":  100,
+                                                        "isRange":  false,
+                                                        "val":  100,
+                                                        "max":  100
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "100",
+                                                        "min":  100,
+                                                        "isRange":  false,
+                                                        "val":  100,
+                                                        "max":  100
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "100",
+                                                        "min":  100,
+                                                        "isRange":  false,
+                                                        "val":  100,
+                                                        "max":  100
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-137",
+                           "name":  "Persentase Program Perangkat Daerah yang Mendukung PN pada Renja Perangkat Daerah Mitra Bidang Perekonomian dan Sumber Daya Alam",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "5.01",
+                           "urusanName":  "PERENCANAAN",
+                           "opd":  "Badan Perencanaan, Penelitian dan Pengembangan Daerah",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  0,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "18,64",
+                                                        "min":  18.64,
+                                                        "isRange":  false,
+                                                        "val":  18.64,
+                                                        "max":  18.64
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "18,64",
+                                                        "min":  18.64,
+                                                        "isRange":  false,
+                                                        "val":  18.64,
+                                                        "max":  18.64
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "20,34",
+                                                        "min":  20.34,
+                                                        "isRange":  false,
+                                                        "val":  20.34,
+                                                        "max":  20.34
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "20,34",
+                                                        "min":  20.34,
+                                                        "isRange":  false,
+                                                        "val":  20.34,
+                                                        "max":  20.34
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "22,03",
+                                                        "min":  22.03,
+                                                        "isRange":  false,
+                                                        "val":  22.03,
+                                                        "max":  22.03
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-138",
+                           "name":  "Persentase Perangkat Daerah Mitra Bidang Perekonomian dan Sumber Daya Alam yang Telah Menerapkan Manajemen Risiko",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "5.01",
+                           "urusanName":  "PERENCANAAN",
+                           "opd":  "Badan Perencanaan, Penelitian dan Pengembangan Daerah",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  0,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "20",
+                                                        "min":  20,
+                                                        "isRange":  false,
+                                                        "val":  20,
+                                                        "max":  20
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "20",
+                                                        "min":  20,
+                                                        "isRange":  false,
+                                                        "val":  20,
+                                                        "max":  20
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "30",
+                                                        "min":  30,
+                                                        "isRange":  false,
+                                                        "val":  30,
+                                                        "max":  30
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "30",
+                                                        "min":  30,
+                                                        "isRange":  false,
+                                                        "val":  30,
+                                                        "max":  30
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "40",
+                                                        "min":  40,
+                                                        "isRange":  false,
+                                                        "val":  40,
+                                                        "max":  40
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-139",
+                           "name":  "Persentase pertumbuhan Realisasi Pajak Daerah",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "5.02",
+                           "urusanName":  "KEUANGAN",
+                           "opd":  "Badan Pendapatan Daerah",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  30.25,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "-23,14",
+                                                        "min":  -23.14,
+                                                        "isRange":  false,
+                                                        "val":  -23.14,
+                                                        "max":  -23.14
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "-3,09",
+                                                        "min":  -3.09,
+                                                        "isRange":  false,
+                                                        "val":  -3.09,
+                                                        "max":  -3.09
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "1,89",
+                                                        "min":  1.89,
+                                                        "isRange":  false,
+                                                        "val":  1.89,
+                                                        "max":  1.89
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "2,75",
+                                                        "min":  2.75,
+                                                        "isRange":  false,
+                                                        "val":  2.75,
+                                                        "max":  2.75
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "3,03",
+                                                        "min":  3.03,
+                                                        "isRange":  false,
+                                                        "val":  3.03,
+                                                        "max":  3.03
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-140",
+                           "name":  "Persentase Realisasi PAD selain Pajak Daerah terhadap total PAD",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "5.02",
+                           "urusanName":  "KEUANGAN",
+                           "opd":  "Badan Pendapatan Daerah",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  10.3,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "9,93",
+                                                        "min":  9.93,
+                                                        "isRange":  false,
+                                                        "val":  9.93,
+                                                        "max":  9.93
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "12,83",
+                                                        "min":  12.83,
+                                                        "isRange":  false,
+                                                        "val":  12.83,
+                                                        "max":  12.83
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "13,10",
+                                                        "min":  13.1,
+                                                        "isRange":  false,
+                                                        "val":  13.1,
+                                                        "max":  13.1
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "13,29",
+                                                        "min":  13.29,
+                                                        "isRange":  false,
+                                                        "val":  13.29,
+                                                        "max":  13.29
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "18,09",
+                                                        "min":  18.09,
+                                                        "isRange":  false,
+                                                        "val":  18.09,
+                                                        "max":  18.09
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-141",
+                           "name":  "Persentase Piutang Pajak Daerah yang tertagih",
+                           "unit":  "%",
+                           "cluster":  "Mikro",
+                           "urusanCode":  "5.02",
+                           "urusanName":  "KEUANGAN",
+                           "opd":  "Badan Pendapatan Daerah",
+                           "polarity":  "higher_better",
+                           "isIku":  false,
+                           "baseline2023":  null,
+                           "baseline2024":  27,
+                           "targets":  {
+                                           "2025":  {
+                                                        "raw":  "27",
+                                                        "min":  27,
+                                                        "isRange":  false,
+                                                        "val":  27,
+                                                        "max":  27
+                                                    },
+                                           "2026":  {
+                                                        "raw":  "27",
+                                                        "min":  27,
+                                                        "isRange":  false,
+                                                        "val":  27,
+                                                        "max":  27
+                                                    },
+                                           "2027":  {
+                                                        "raw":  "28",
+                                                        "min":  28,
+                                                        "isRange":  false,
+                                                        "val":  28,
+                                                        "max":  28
+                                                    },
+                                           "2028":  {
+                                                        "raw":  "28",
+                                                        "min":  28,
+                                                        "isRange":  false,
+                                                        "val":  28,
+                                                        "max":  28
+                                                    },
+                                           "2029":  {
+                                                        "raw":  "29",
+                                                        "min":  29,
+                                                        "isRange":  false,
+                                                        "val":  29,
+                                                        "max":  29
+                                                    }
+                                       },
+                           "realisasi":  {
+                                             "2025":  null,
+                                             "2026":  null,
+                                             "2027":  null,
+                                             "2028":  null,
+                                             "2029":  null
+                                         },
+                           "source":  "IKD RPJMD Kepri 2025-2029",
+                           "notes":  ""
+                       },
+                       {
+                           "id":  "EK-142",
                            "name":  "Inklusi Keuangan (%)",
                            "unit":  "%",
                            "cluster":  "Mikro",
                            "urusanCode":  "4.01",
                            "urusanName":  "BIRO PEREKONOMIAN \u0026 PEMBANGUNAN",
-                           "opd":  "Biro Perekonomian dan Pembangunan (Setda)",
+                           "opd":  "Biro Perekonomian dan Pembangunan",
                            "polarity":  "higher_better",
                            "isIku":  false,
                            "baseline2023":  87.01,
