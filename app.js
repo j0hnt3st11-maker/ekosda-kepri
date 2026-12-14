@@ -1,6 +1,6 @@
 // Dashboard Perekonomian dan Sumber Daya Alam — Provinsi Kepulauan Riau (RPJMD 2025-2029)
 // Tempelkan link Publish to Web (CSV) Google Sheets di bawah ini jika ingin otomatis memuat dari Google Drive saat dibuka online:
-const GSHEETS_CSV_URL = 'https://docs.google.com/spreadsheets/d/12xTbqT14Vo4sR7IpmNIdzfrc81wKABvPM7Qp413QmGg/gviz/tq?tqx=out:csv';
+const GSHEETS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS9PbjDPQTayMoA7bb7lTUo5wW3Nk3e_BSlffDHdJZzhxV81YfsUN9-ZPuj4BJg-BYndfF5GYV10ZRs/pub?gid=0&single=true&output=csv';
 const STORAGE_KEY = 'ekosda_kepri_data_v1';
 const THEME_KEY = 'ekosda_kepri_theme';
 
