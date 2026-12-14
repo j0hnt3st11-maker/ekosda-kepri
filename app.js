@@ -813,6 +813,12 @@ function normalizeOpdName(opd) {
   if (/biro perekonomian/i.test(clean)) {
     return 'Biro Perekonomian dan Pembangunan';
   }
+  if (/dpmptsp\s*&\s*disperindag/i.test(clean)) {
+    return 'Dinas Perindustrian dan Perdagangan';
+  }
+  if (/dpmptsp/i.test(clean) || /penanaman modal/i.test(clean)) {
+    return 'Dinas Penanaman Modal dan PTSP';
+  }
   return clean;
 }
 
