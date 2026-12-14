@@ -802,13 +802,16 @@ function renderMatrix() {
 
 // ---------- 6. SECTORS (PER OPD / PER URUSAN) ----------
 function normalizeOpdName(opd) {
-  if (!opd) return 'Bappeda / OPD Terkait';
+  if (!opd) return 'Badan Perencanaan, Penelitian dan Pengembangan Daerah';
   const clean = opd.trim();
   if (/tenaga kerja/i.test(clean) && !/pendidikan/i.test(clean) && !/korpri/i.test(clean)) {
-    return 'Dinas Tenaga Kerja dan Transmigrasi';
+    return 'Dinas Tenaga Kerja Dan Transmigrasi';
   }
-  if (/bappeda provinsi/i.test(clean) || clean === 'BAPPEDA') {
-    return 'Bappeda Provinsi Kepulauan Riau';
+  if (/bappeda/i.test(clean) || /perencanaan, penelitian/i.test(clean)) {
+    return 'Badan Perencanaan, Penelitian dan Pengembangan Daerah';
+  }
+  if (/biro perekonomian/i.test(clean)) {
+    return 'Biro Perekonomian dan Pembangunan';
   }
   return clean;
 }
